@@ -1,0 +1,13 @@
+name = "neuraledge-v3"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+# Адрес вашего сайта без пути и без "/" в конце. Несколько — через запятую.
+ALLOWED_ORIGIN = "https://YOUR-SITE.example"
+
+# Не больше 3 запросов в минуту с одного IP
+[[ratelimits]]
+name = "LIMITER"
+namespace_id = "1001"
+simple = { limit = 3, period = 60 }

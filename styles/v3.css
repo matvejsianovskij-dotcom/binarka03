@@ -1,0 +1,41 @@
+/* NeuralEdge V3 */
+.v3-field[hidden],.field-block[hidden],.v3-drop [hidden],#v3Panel[hidden]{display:none !important}
+.v3-field{display:flex;flex-direction:column;gap:4px}
+.v3-label{font-size:14px;color:#ccc}
+.v3-drop{
+    position:relative;display:block;width:100%;min-height:128px;padding:0;overflow:hidden;cursor:pointer;
+    border-radius:10px;border:1px dashed rgba(26,188,156,.55);background:rgba(26,188,156,.06);color:#fff;font:inherit;
+}
+.v3-drop:focus-visible{outline:2px solid #1abc9c;outline-offset:2px}
+.v3-field.is-over .v3-drop{background:rgba(26,188,156,.18);border-style:solid}
+.v3-empty{display:flex;flex-direction:column;align-items:center;gap:6px;padding:18px 12px}
+.v3-empty svg{width:52px;height:34px;stroke:#1abc9c;stroke-width:1.5;fill:rgba(26,188,156,.35)}
+.v3-empty b{font-size:15px}
+.v3-empty small{font-size:12px;color:#aab}
+.v3-drop img{display:block;width:100%;height:150px;object-fit:contain;background:#0e1621}
+.v3-change{position:absolute;inset-inline-end:8px;bottom:8px;padding:5px 10px;font-size:12px;border-radius:8px;background:rgba(14,22,33,.88)}
+.v3-error{font-size:13px;color:#ff8a80}
+.v3-error:empty{display:none}
+
+body.v3-open .sig-analysis,body.v3-open .wave-loader{display:none}
+
+.v3-scan{position:relative;overflow:hidden;border-radius:10px;background:#0e1621;margin-bottom:10px}
+.v3-scan img{display:block;width:100%;max-height:220px;object-fit:contain;opacity:.75}
+.v3-scan i{position:absolute;top:0;bottom:0;width:2px;background:#1abc9c;box-shadow:0 0 18px 6px rgba(26,188,156,.45);animation:v3scan 1.8s ease-in-out infinite alternate}
+@keyframes v3scan{from{left:0}to{left:calc(100% - 2px)}}
+@media (prefers-reduced-motion:reduce){.v3-scan i{display:none}}
+
+.v3-result{text-align:start;overflow-wrap:anywhere}
+.v3-verdict{display:flex;align-items:center;justify-content:center;gap:12px;padding:16px;border-radius:12px;font-size:28px;color:#fff;text-align:center}
+.v3-verdict.is-up{background:rgba(26,188,156,.2);box-shadow:inset 0 0 0 1px rgba(26,188,156,.6)}
+.v3-verdict.is-down{background:rgba(231,76,60,.2);box-shadow:inset 0 0 0 1px rgba(231,76,60,.6)}
+.v3-verdict.is-none{background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);font-size:22px}
+.v3-meta{display:flex;justify-content:center;flex-wrap:wrap;gap:16px;margin:10px 0 14px;font-weight:700;color:#fff}
+.v3-result h4{font-size:13px;color:#8aa4c0;margin:14px 0 6px}
+.v3-result p{line-height:1.45}
+.v3-result ul{padding-inline-start:18px;line-height:1.45}
+.v3-result li+li{margin-top:4px}
+.v3-result .v3-risk{margin-top:16px;padding-top:12px;border-top:1px solid #243244;font-size:12px;color:#aab}
+
+/* короткая карточка не должна давать FAQ наезжать на форму */
+body.v3-open .glass-signal{min-height:var(--raise,0px)}
